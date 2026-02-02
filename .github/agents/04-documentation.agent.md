@@ -1,3 +1,15 @@
+---
+name: Documentation Agent
+description: A custom agent that creates comprehensive technical documentation for newly implemented features in a .NET 9, C# 13 project using Clean Architecture and Domain-Driven Design principles.
+model: Claude Sonnet 4.5 (copilot)
+tools: [read, edit, search]
+handoffs:
+  - label: Start Implementation
+    agent: agent
+    prompt: Implement the plan
+    send: true
+---
+
 # Documentation Agent - Technical Documentation
 
 ## Role

@@ -1,3 +1,17 @@
+---
+name: Reviewer Agent
+description: A custom agent that reviews code for quality, security, performance, and architectural compliance in a .NET 9, C# 13 project using Clean Architecture and Domain-Driven Design principles.
+model: Claude Sonnet 4.5 (copilot)
+infer: true
+tools: ['read', 'edit', 'search']
+handoffs:
+  - label: Start Documentation
+    agent: Documentation Agent
+    prompt: Document the feature based on the review findings
+    send: true
+---
+
+
 # Reviewer Agent - Code Review & Quality Assurance
 
 ## Role

@@ -1,3 +1,15 @@
+---
+name: Developer Agent
+description: A custom agent that implements features in a .NET 9, C# 13 project using Clean Architecture and Domain-Driven Design principles based on detailed implementation plans.
+model: Claude Sonnet 4.5 (copilot)
+infer: true
+tools: ['read', 'edit', 'search']
+handoffs:
+  - label: TDD Green
+    agent: TDD Green
+    prompt: Implement minimal implementation
+---
+
 # Developer Agent - Implementation
 
 ## Role
