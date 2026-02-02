@@ -19,6 +19,9 @@ public class User
     public bool IsLocked { get; private set; }
     public DateTime? LockedUntil { get; private set; }
     public int FailedLoginAttempts { get; private set; }
+    public bool IsActive { get; private set; }
+    public DateTime? DeactivatedAt { get; private set; }
+    public string? DeactivationReason { get; private set; }
     public DateTime CreatedAt { get; private set; }
     public DateTime? UpdatedAt { get; private set; }
 
@@ -52,6 +55,7 @@ public class User
         Role = role;
         IsLocked = false;
         FailedLoginAttempts = 0;
+        IsActive = true;
         CreatedAt = DateTime.UtcNow;
     }
 
@@ -146,13 +150,61 @@ public class User
         FirstName = firstName.Trim();
         LastName = lastName.Trim();
         UpdatedAt = DateTime.UtcNow;
-
+_domainEvents.Add(new UserProfileUpdatedEvent(Id));
         return Result.Success();
     }
 
     public void UpdatePassword(HashedPassword newPasswordHash)
     {
         PasswordHash = newPasswordHash;
+        UpdatedAt = DateTime.UtcNow;
+    }
+
+    public Result ChangeRole(UserRole newRole, Guid performedByUserId)
+    {
+        if (Role == newRole)
+            return Result.Failure("User already has this role");
+
+        var oldRole = Role;
+        Role = newRole;
+        UpdatedAt = DateTime.UtcNow;
+
+        _domainEvents.Add(new UserRoleChangedEvent(Id, oldRole, newRole, performedByUserId));
+        return Result.Success();
+    }
+
+    public Result Deactivate(string reason, bool isLastAdmin)
+    {
+        if (isLastAdmin && Role == UserRole.Admin)
+            return Result.Failure("Cannot deactivate the last admin");
+
+        if (!IsActive)
+            return Result.Failure("User is already deactivated");
+
+        if (string.IsNullOrWhiteSpace(reason))
+            return Result.Failure("Deactivation reason is required");
+
+        IsActive = false;
+        DeactivatedAt = DateTime.UtcNow;
+        DeactivationReason = reason.Trim();
+        UpdatedAt = DateTime.UtcNow;
+
+        _domainEvents.Add(new UserDeactivatedEvent(Id, reason));
+        return Result.Success();
+    }
+
+    public Result Activate()
+    {
+        if (IsActive)
+            return Result.Failure("User is already active");
+
+        IsActive = true;
+        DeactivatedAt = null;
+        DeactivationReason = null;
+        UpdatedAt = DateTime.UtcNow;
+
+        _domainEvents.Add(new UserActivatedEvent(Id));
+        return Result.Success()ash;
         UpdatedAt = DateTime.UtcNow;
     }
 

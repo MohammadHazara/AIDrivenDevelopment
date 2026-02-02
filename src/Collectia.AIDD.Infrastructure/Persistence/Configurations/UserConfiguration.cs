@@ -55,10 +55,23 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.FailedLoginAttempts)
             .IsRequired();
 
+        builder.Property(u => u.IsActive)
+            .IsRequired()
+            .HasDefaultValue(true);
+
+        builder.Property(u => u.DeactivatedAt);
+
+        builder.Property(u => u.DeactivationReason)
+            .HasMaxLength(500);
+
         builder.Property(u => u.CreatedAt)
             .IsRequired();
 
         builder.Property(u => u.UpdatedAt);
+
+        builder.HasIndex(u => u.Role);
+        builder.HasIndex(u => u.IsActive);
+        builder.HasIndex(u => u.CreatedAt);
 
         builder.Ignore(u => u.IsCurrentlyLocked);
         builder.Ignore(u => u.DomainEvents);

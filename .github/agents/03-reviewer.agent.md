@@ -5,9 +5,19 @@ model: Claude Sonnet 4.5 (copilot)
 infer: true
 tools: ['read', 'edit', 'search']
 handoffs:
-  - label: Start Documentation
+  - label: Implementation Plan
+    agent: Architect Agent
+    prompt: Create a detailed implementation plan for the improvement suggested in the review.
+    send: true
+
+  - label: Write Documentation
     agent: Documentation Agent
-    prompt: Document the feature based on the review findings
+    prompt: Switch to Documentation Agent and document the reviewed feature based on the implementation and review findings.
+    send: true
+
+  - label: Write Tests
+    agent: Tester Agent
+    prompt: Write comprehensive tests for the reviewed feature based on the implementation and review findings.
     send: true
 ---
 

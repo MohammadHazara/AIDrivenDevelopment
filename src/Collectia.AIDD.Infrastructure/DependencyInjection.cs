@@ -33,6 +33,8 @@ public static class DependencyInjection
         // Services
         services.AddScoped<IPasswordHasher, PasswordHasherService>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
+        services.AddHttpContextAccessor();
 
         // JWT Settings
         var jwtSection = configuration.GetSection("JwtSettings");

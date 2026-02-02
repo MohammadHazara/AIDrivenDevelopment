@@ -10,11 +10,17 @@ Welcome to the Meeting Room Booking System API documentation. This index will he
 docs/
 ├── api/                    # API Reference Documentation
 │   ├── authentication-api.md
-│   └── authentication-quick-reference.md
+│   ├── authentication-quick-reference.md
+│   └── user-management-api.md
 ├── architecture/           # Technical Architecture
-│   └── authentication-architecture.md
-└── guides/                # User Guides
-    └── authentication-guide.md
+│   ├── authentication-architecture.md
+│   └── user-management-architecture.md
+├── guides/                # User Guides
+│   ├── authentication-guide.md
+│   ├── user-management-guide.md
+│   └── user-management-database-migration.md
+├── README.md              # Documentation Index (this file)
+└── TEST_IMPLEMENTATION_SUMMARY.md  # Testing Overview
 ```
 
 ---
@@ -63,6 +69,23 @@ Understand the technical implementation and architecture:
    - Design patterns and principles
    - Best practices
 
+### For Developers & QA Engineers
+
+Testing and quality assurance documentation:
+
+1. **[Test Implementation Summary](TEST_IMPLEMENTATION_SUMMARY.md)** ⭐ Start Here
+   - Complete test suite overview
+   - Test coverage metrics
+   - Testing patterns and best practices
+   - Test organization by layer
+
+2. **[Testing Guide](../tests/README.md)**
+   - How to run tests
+   - Writing new tests
+   - Test naming conventions
+   - Debugging tests
+   - CI/CD integration
+
 ### For Project Managers / Stakeholders
 
 High-level overview and feature documentation:
@@ -70,7 +93,23 @@ High-level overview and feature documentation:
 1. **[Main README](../README.md)** ⭐ Start Here
    - Project overview
    - Feature list
-   - Technology stack
+   -User Management System
+
+| Document | Audience | Purpose |
+|----------|----------|---------|
+| [User Management User Guide](guides/user-management-guide.md) | API Consumers, Administrators | User management operations guide |
+| [User Management API Reference](api/user-management-api.md) | All Developers | Complete endpoint documentation |
+| [User Management Architecture](architecture/user-management-architecture.md) | Backend Devs, Architects | Technical implementation details |
+| [Database Migration Guide](guides/user-management-database-migration.md) | DevOps, DBAs | Database migration instructions |
+
+### Testing & Quality Assurance
+
+| Document | Audience | Purpose |
+|----------|----------|---------|
+| [Test Implementation Summary](TEST_IMPLEMENTATION_SUMMARY.md) | Developers, QA Engineers | Comprehensive test suite overview |
+| [Testing Guide](../tests/README.md) | Developers | How to write and run tests |
+
+###  Technology stack
    - Getting started guide
    - Project roadmap
 
@@ -190,6 +229,9 @@ Go directly to: Authentication Quick Reference
 **Contents**:
 - Architecture diagrams
 - Component descriptions
+| Write tests | [Testing Guide](../tests/README.md) |
+| View test coverage | [Test Implementation Summary](TEST_IMPLEMENTATION_SUMMARY.md) |
+| Run tests | [Testing Guide](../tests/README.md#running-tests) |
 - Layer responsibilities
 - Data flow diagrams
 - Database schema
@@ -197,7 +239,7 @@ Go directly to: Authentication Quick Reference
 - Security implementation
 - Performance considerations
 
-### [Clean Architecture Guidelines](../.github/copilot-instructions.md)
+### [Clean ArchitectTest Implementation Summary → Testing Guide → API Documentationinstructions.md)
 **What**: Overall project architecture principles  
 **When to use**: Contributing to the project or understanding design decisions  
 **Contents**:
@@ -223,7 +265,12 @@ Go directly to: Authentication Quick Reference
 | Understand architecture | [Authentication Architecture](architecture/authentication-architecture.md) |
 | Set up the project | [Main README](../README.md) |
 | Contribute code | [Clean Architecture Guidelines](../.github/copilot-instructions.md) |
-
+User Management API Documentation | ✅ Complete | Feb 2, 2026 |
+| User Management Architecture | ✅ Complete | Feb 2, 2026 |
+| User Management User Guide | ✅ Complete | Feb 2, 2026 |
+| Test Implementation Summary | ✅ Complete | Feb 2, 2026 |
+| Testing Guide | ✅ Complete | Feb 2, 2026 |
+| 
 ### By User Role
 
 | Role | Recommended Reading |
@@ -243,9 +290,17 @@ Go directly to: Authentication Quick Reference
 |------------|-------------------|
 | **JWT Tokens** | Architecture (Token Security) → API Documentation → User Guide |
 | **BCrypt** | Architecture (Password Security) |
-| **.NET 9** | Architecture → Clean Architecture Guidelines |
-| **Entity Framework** | Architecture (Infrastructure Layer) |
-| **CQRS/MediatR** | Architecture (Design Patterns) |
+| **.NET 9** | Architectu2
+- **Last Updated**: February 2, 2026
+- **Status**: Production Ready
+
+### Recent Updates
+
+- *x] User Management API Documentation ✅
+- [x] Testing Documentation ✅
+- [ ] Meeting Rooms API Documentation
+- [ ] Booking2026): Added user management documentation
+- **v1.0** (Initial): Authentication documentationure (Design Patterns) |
 | **Clean Architecture** | Clean Architecture Guidelines → Architecture |
 
 ---
@@ -290,7 +345,9 @@ This documentation follows the API versioning:
 
 ### Upcoming Documentation
 
-- [ ] Booking API Documentation
+- [ ] Bead Test Implementation Summary
+- [ ] Read Testing Guide
+- [ ] Run tests successfullyPI Documentation
 - [ ] Meeting Rooms API Documentation
 - [ ] Admin API Documentation
 - [ ] Deployment Guide
@@ -307,11 +364,13 @@ Use this checklist when integrating the API:
 - [ ] Read Authentication User Guide
 - [ ] Test registration endpoint
 - [ ] Test login endpoint
-- [ ] Implement token storage
-- [ ] Implement token refresh
-- [ ] Test authenticated requests
-- [ ] Implement logout
-- [ ] Add error handling
+- Test Documentation: [Test Implementation Summary](TEST_IMPLEMENTATION_SUMMARY.md)
+- Testing Guide: [Testing Guide](../tests/README.md)
+- Architecture Diagrams: [Authentication Architecture](architecture/authentication-architecture.md)
+
+---
+
+**Document Version**: 1.2
 - [ ] Review security best practices
 
 ### For Development

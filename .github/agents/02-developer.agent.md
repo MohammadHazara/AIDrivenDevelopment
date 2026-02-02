@@ -5,9 +5,20 @@ model: Claude Sonnet 4.5 (copilot)
 infer: true
 tools: ['read', 'edit', 'search']
 handoffs:
-  - label: TDD Green
-    agent: TDD Green
-    prompt: Implement minimal implementation
+  - label: Code Review
+    agent: Reviewer Agent
+    prompt: switch to Reviewer Agent and review the implementation
+    send: true
+
+  - label: Write Documentation
+    agent: Documentation Agent
+    prompt: Switch to Documentation Agent and document the implemented feature based on the implementation details.
+    send: true
+
+  - label: Write Tests
+    agent: Tester Agent
+    prompt: Write comprehensive tests for the implemented feature based on the implementation details.
+    send: true
 ---
 
 # Developer Agent - Implementation

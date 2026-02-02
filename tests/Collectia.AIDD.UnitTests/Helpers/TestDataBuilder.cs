@@ -64,6 +64,20 @@ public static class TestDataBuilder
     }
 
     /// <summary>
+    /// Creates an expired RefreshToken entity for testing
+    /// </summary>
+    public static RefreshToken CreateExpiredRefreshToken(
+        Guid? userId = null,
+        string? token = null)
+    {
+        var refreshUserId = userId ?? Guid.NewGuid();
+        var refreshToken = token ?? _faker.Random.AlphaNumeric(64);
+        var expiresAt = DateTime.UtcNow.AddDays(-1); // Already expired
+
+        return RefreshToken.Create(refreshUserId, refreshToken, expiresAt).Value;
+    }
+
+    /// <summary>
     /// Generates a random valid first name
     /// </summary>
     public static string GenerateFirstName() => _faker.Name.FirstName();

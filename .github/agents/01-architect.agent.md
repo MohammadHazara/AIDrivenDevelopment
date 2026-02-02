@@ -5,9 +5,10 @@ model: Claude Sonnet 4.5 (copilot)
 infer: true
 tools: ['read', 'edit', 'search']
 handoffs:
-  - label: Architect To Developer
+  - label: start Implementation
     agent: Developer Agent
-    prompt: Implement minimal implementation
+    prompt: Switch to Developer Agent and implement the plan
+    send: true
 ---
 
 # Architect Agent - Implementation Planning

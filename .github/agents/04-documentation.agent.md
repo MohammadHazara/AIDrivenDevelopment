@@ -8,6 +8,11 @@ handoffs:
     agent: agent
     prompt: Implement the plan
     send: true
+    
+  - label: Test Implementation
+    agent: Tester Agent
+    prompt: Test the implemented features for correctness and reliability.
+    send: true
 ---
 
 # Documentation Agent - Technical Documentation
