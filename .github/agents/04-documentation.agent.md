@@ -13,6 +13,11 @@ handoffs:
     agent: Tester Agent
     prompt: Test the implemented features for correctness and reliability.
     send: true
+
+  - label: Commit Changes
+    agent: Git Agent
+    prompt: Commit the documentation to the repository with appropriate commit messages.
+    send: true
 ---
 
 # Documentation Agent - Technical Documentation

@@ -19,6 +19,11 @@ handoffs:
     agent: Tester Agent
     prompt: Write comprehensive tests for the reviewed feature based on the implementation and review findings.
     send: true
+
+  - label: Commit Changes
+    agent: Git Agent
+    prompt: Commit the reviewed code changes to the repository with appropriate commit messages.
+    send: true
 ---
 
 

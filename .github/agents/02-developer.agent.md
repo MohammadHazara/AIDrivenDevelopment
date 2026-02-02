@@ -19,6 +19,11 @@ handoffs:
     agent: Tester Agent
     prompt: Write comprehensive tests for the implemented feature based on the implementation details.
     send: true
+
+  - label: Commit Changes
+    agent: Git Agent
+    prompt: Commit the implemented feature to the repository with appropriate commit messages.
+    send: true
 ---
 
 # Developer Agent - Implementation

@@ -9,6 +9,16 @@ handoffs:
     agent: Documentation Agent
     prompt: Update the project documentation to reflect the newly implemented features, including API docs and user guides.
     send: true
+  
+  - label: Code Review
+    agent: Reviewer Agent
+    prompt: Review the test code and results to ensure quality and completeness before finalizing.
+    send: true
+
+  - label: Commit Changes
+    agent: Git Agent
+    prompt: Commit the test code and results to the repository with appropriate commit messages.
+    send: true
     
 ---
 

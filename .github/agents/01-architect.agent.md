@@ -9,6 +9,11 @@ handoffs:
     agent: Developer Agent
     prompt: Switch to Developer Agent and implement the plan
     send: true
+
+  - label: Commit Changes
+    agent: Git Agent
+    prompt: Commit the implementation plan to the repository with appropriate commit messages.
+    send: true
 ---
 
 # Architect Agent - Implementation Planning
