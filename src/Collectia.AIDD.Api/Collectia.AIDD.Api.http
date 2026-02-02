@@ -1,0 +1,6 @@
+@Collectia.AIDD.Api_HostAddress = http://localhost:5096
+
+GET {{Collectia.AIDD.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
