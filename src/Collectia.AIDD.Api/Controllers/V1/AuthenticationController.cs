@@ -21,6 +21,24 @@ public class AuthenticationController : ControllerBase
         _mediator = mediator;
     }
 
+    private AuthenticationResponse MapToAuthenticationResponse(Application.DTOs.AuthenticationResultDto result)
+    {
+        return new AuthenticationResponse
+        {
+            AccessToken = result.AccessToken,
+            RefreshToken = result.RefreshToken,
+            ExpiresIn = result.ExpiresIn,
+            User = new UserResponse
+            {
+                Id = result.User.Id,
+                Email = result.User.Email,
+                FirstName = result.User.FirstName,
+                LastName = result.User.LastName,
+                Role = result.User.Role.ToString()
+            }
+        };
+    }
+
     /// <summary>
     /// Register a new user
     /// </summary>
@@ -46,21 +64,7 @@ public class AuthenticationController : ControllerBase
                 Path = Request.Path
             });
 
-        var response = new AuthenticationResponse
-        {
-            AccessToken = result.Value.AccessToken,
-            RefreshToken = result.Value.RefreshToken,
-            ExpiresIn = result.Value.ExpiresIn,
-            User = new UserResponse
-            {
-                Id = result.Value.User.Id,
-                Email = result.Value.User.Email,
-                FirstName = result.Value.User.FirstName,
-                LastName = result.Value.User.LastName,
-                Role = result.Value.User.Role.ToString()
-            }
-        };
-
+        var response = MapToAuthenticationResponse(result.Value);
         return CreatedAtAction(nameof(GetCurrentUser), null, response);
     }
 
@@ -87,21 +91,7 @@ public class AuthenticationController : ControllerBase
                 Path = Request.Path
             });
 
-        var response = new AuthenticationResponse
-        {
-            AccessToken = result.Value.AccessToken,
-            RefreshToken = result.Value.RefreshToken,
-            ExpiresIn = result.Value.ExpiresIn,
-            User = new UserResponse
-            {
-                Id = result.Value.User.Id,
-                Email = result.Value.User.Email,
-                FirstName = result.Value.User.FirstName,
-                LastName = result.Value.User.LastName,
-                Role = result.Value.User.Role.ToString()
-            }
-        };
-
+        var response = MapToAuthenticationResponse(result.Value);
         return Ok(response);
     }
 
@@ -127,21 +117,7 @@ public class AuthenticationController : ControllerBase
                 Path = Request.Path
             });
 
-        var response = new AuthenticationResponse
-        {
-            AccessToken = result.Value.AccessToken,
-            RefreshToken = result.Value.RefreshToken,
-            ExpiresIn = result.Value.ExpiresIn,
-            User = new UserResponse
-            {
-                Id = result.Value.User.Id,
-                Email = result.Value.User.Email,
-                FirstName = result.Value.User.FirstName,
-                LastName = result.Value.User.LastName,
-                Role = result.Value.User.Role.ToString()
-            }
-        };
-
+        var response = MapToAuthenticationResponse(result.Value);
         return Ok(response);
     }
 
@@ -189,7 +165,7 @@ public class AuthenticationController : ControllerBase
         var result = await _mediator.Send(query);
 
         if (result.IsFailure)
-            return NotFound(new ErrorResponse
+            return Unauthorized(new ErrorResponse
             {
                 Message = result.Error,
                 Path = Request.Path

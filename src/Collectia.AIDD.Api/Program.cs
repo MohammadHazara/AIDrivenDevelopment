@@ -1,4 +1,5 @@
 using Collectia.AIDD.Infrastructure;
+using Collectia.AIDD.Api.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -59,6 +60,10 @@ builder.Services.AddInfrastructure(builder.Configuration);
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
 var secretKey = jwtSettings["SecretKey"] ?? throw new InvalidOperationException("JWT SecretKey is missing");
 
+// Validate that production doesn't use placeholder secret
+if (secretKey.Contains("REPLACE WITH SECURE SECRET") || secretKey.Contains("**"))
+    throw new InvalidOperationException("Production environment cannot use placeholder JWT secret. Configure via User Secrets or Environment Variables.");
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -75,13 +80,16 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidAudience = jwtSettings["Audience"],
         ValidateLifetime = true,
-        ClockSkew = TimeSpan.Zero
+        ClockSkew = TimeSpan.FromMinutes(5) // Allow 5 minutes clock drift tolerance
     };
 });
 
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+// Configure global exception handling
+app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
