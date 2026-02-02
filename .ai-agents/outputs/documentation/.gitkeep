@@ -1,0 +1,13 @@
+# Documentation Index
+
+This directory contains documentation indices created by the Documentation Agent.
+
+Each index tracks:
+- Generated documentation files
+- Updated existing documentation
+- Documentation completeness checklist
+- Quality metrics
+
+Index files are named: `[feature-name]-docs.md`
+
+The actual documentation is saved in the `docs/` directory at the project root.

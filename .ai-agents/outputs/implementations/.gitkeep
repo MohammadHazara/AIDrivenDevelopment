@@ -1,0 +1,11 @@
+# Implementation Progress
+
+This directory tracks implementation progress for features being developed by the Developer Agent.
+
+Each progress file includes:
+- Completed tasks checklist
+- Files created/modified
+- Issues encountered
+- Next steps
+
+Progress files are named: `[feature-name]-progress.md`
